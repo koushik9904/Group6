@@ -1,0 +1,77 @@
+# STP Historical Demand Data — Example File
+#
+# Format:  hexAddr  timeSlot  pickupCount  dropoffCount
+#
+# hexAddr   : H3 resolution-8 hex address string
+#             MUST match the addresses in model/regions.txt exactly
+# timeSlot  : integer [0 .. 287]
+#             0 = midnight–00:05, 1 = 00:05–00:10, ...
+#             Uses the same 5-minute resolution as GlobalParameters.numOfTimeIntervalsPerDay = 288
+# pickupCount  : historical number of trip pickups in that (region, slot)
+# dropoffCount : historical number of trip drop-offs in that (region, slot)
+#
+# STP_ratio is computed by the loader as:
+#   raw(g,t)       = pickupCount − lambda × dropoffCount   (lambda = 0.8)
+#   maxRaw(t)      = max over all regions at time slot t
+#   STP_ratio(g,t) = clamp( raw / maxRaw, 0.0, 1.0 )
+#
+# To generate this file from NYC TLC trip data, group records by
+# H3 hex (res=8) and 5-minute slot, count pickups and drop-offs, then write one
+# row per (region, slot).
+#
+# ─────────────────────────────────────────────────────────────────────────────
+
+882a100891fffff	0	45	18
+882a100891fffff	1	38	14
+882a100891fffff	2	29	11
+882a100891fffff	3	20	9
+882a100891fffff	4	15	7
+882a100891fffff	96	210	85
+882a100891fffff	97	235	92
+882a100891fffff	98	248	99
+882a100891fffff	99	260	105
+882a100891fffff	100	255	103
+
+882a100d37fffff	0	30	22
+882a100d37fffff	1	25	18
+882a100d37fffff	2	18	14
+882a100d37fffff	3	12	10
+882a100d37fffff	4	10	8
+882a100d37fffff	96	180	72
+882a100d37fffff	97	195	80
+882a100d37fffff	98	210	88
+882a100d37fffff	99	220	90
+882a100d37fffff	100	215	87
+
+882a100d2bfffff	0	52	20
+882a100d2bfffff	1	44	17
+882a100d2bfffff	2	35	13
+882a100d2bfffff	3	25	10
+882a100d2bfffff	4	18	8
+882a100d2bfffff	96	230	94
+882a100d2bfffff	97	255	101
+882a100d2bfffff	98	270	108
+882a100d2bfffff	99	280	112
+882a100d2bfffff	100	270	109
+
+882a1008b7fffff	0	22	15
+882a1008b7fffff	1	18	12
+882a1008b7fffff	2	14	10
+882a1008b7fffff	3	10	8
+882a1008b7fffff	4	8	6
+882a1008b7fffff	96	150	62
+882a1008b7fffff	97	165	68
+882a1008b7fffff	98	175	72
+882a1008b7fffff	99	185	76
+882a1008b7fffff	100	180	74
+
+882a100d23fffff	0	60	24
+882a100d23fffff	1	50	20
+882a100d23fffff	2	42	17
+882a100d23fffff	3	30	12
+882a100d23fffff	4	22	9
+882a100d23fffff	96	250	100
+882a100d23fffff	97	280	112
+882a100d23fffff	98	295	118
+882a100d23fffff	99	310	124
+882a100d23fffff	100	300	120
